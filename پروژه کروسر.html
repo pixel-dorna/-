@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>حسین</title>
+</head>
+<body>
+
+
+  <button id="prev">قبلی</button>
+
+  <img id="myImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8jDra2vL917jphJtm2bf175gZGeGRSRJw7TCK1zSxDQ&s=10" width="300" height="200">
+
+
+  <button id="next">بعدی</button>
+
+  <script>
+
+    const images = [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCznw9ywZPCfDPkEREe496T3OCMf9EPNC2HvHH-ibrCw&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5twqBscwpbFDvTqr93DSu1N4mq3na5_0g-JsUiIwQ0w&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7UU_f6QLKBisg6zoVRxcLzl_TgcOCAITE0A1LCQ9p0Q&s=10"
+    ];
+
+    let i = 0;
+
+    const img = document.getElementById("myImage");
+    const nextBtn = document.getElementById("next");
+    const prevBtn = document.getElementById("prev");
+
+    nextBtn.onclick = function() {
+      i++;
+      if (i >= images.length) {
+        i = 0;
+      }
+      img.src = images[i];
+    };
+    
+    prevBtn.onclick = function() {
+      i--;
+      if (i < 0) {
+        i = images.length - 1; 
+      }
+      img.src = images[i];
+    };
+  </script>
+
+</body>
+</html>
